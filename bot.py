@@ -848,7 +848,15 @@ if __name__ == "__main__":
     print(f"👑 Adminlar: {ADMINS}")
     print("🚀 Ishga tushdi!")
     print("=" * 40)
-    try:
-        bot.infinity_polling()
-    except Exception as e:
-        print(f"❌ Xatolik: {e}")
+
+    while True:
+        try:
+            bot.infinity_polling(
+                timeout=60,
+                long_polling_timeout=60
+            )
+
+        except Exception as e:
+            print("❌ Bot xatosi:", e)
+            print("🔄 5 sekunddan keyin qayta ishga tushadi...")
+            time.sleep(5)
